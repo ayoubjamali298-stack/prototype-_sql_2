@@ -1,0 +1,232 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>Data</title>
+</head>
+<body>
+    <h3>1:select titre,datepub from article ;
+
+</h3>
+<table border=1>
+<tr>
+<td bgcolor=silver class='medium'>titre</td>
+<td bgcolor=silver class='medium'>datepub</td>
+</tr>
+
+<tr>
+<td class='normal' valign='top'>Apprendre SQL</td>
+<td class='normal' valign='top'>2025-01-10</td>
+</tr>
+
+<tr>
+<td class='normal' valign='top'>Les bases des bases de données</td>
+<td class='normal' valign='top'>2025-01-18</td>
+</tr>
+
+<tr>
+<td class='normal' valign='top'>MySQL avancé et optimisation</td>
+<td class='normal' valign='top'>2025-02-05</td>
+</tr>
+
+<tr>
+<td class='normal' valign='top'>Introduction à PHP</td>
+<td class='normal' valign='top'>2025-02-20</td>
+</tr>
+
+<tr>
+<td class='normal' valign='top'>Framework Laravel expliqué</td>
+<td class='normal' valign='top'>2025-03-01</td>
+</tr>
+
+<tr>
+<td class='normal' valign='top'>HTML et CSS pour le web</td>
+<td class='normal' valign='top'>2025-03-18</td>
+</tr>
+
+<tr>
+<td class='normal' valign='top'>JavaScript pour débutants</td>
+<td class='normal' valign='top'>2025-04-02</td>
+</tr>
+
+<tr>
+<td class='normal' valign='top'>Développement avec React JS</td>
+<td class='normal' valign='top'>2025-04-15</td>
+</tr>
+
+<tr>
+<td class='normal' valign='top'>Node JS et backend</td>
+<td class='normal' valign='top'>2025-05-01</td>
+</tr>
+
+<tr>
+<td class='normal' valign='top'>Sécurité des applications web</td>
+<td class='normal' valign='top'>2025-05-20</td>
+</tr>
+</table>
+
+<h3>2:select * from utilisateur  where nom like"el%"
+</h3>
+<table border=1>
+<tr>
+<td bgcolor=silver class='medium'>id_user</td>
+<td bgcolor=silver class='medium'>nom</td>
+<td bgcolor=silver class='medium'>prenom</td>
+</tr>
+
+<tr>
+<td class='normal' valign='top'>3</td>
+<td class='normal' valign='top'>El Idrissi</td>
+<td class='normal' valign='top'>Khalid</td>
+</tr>
+
+<tr>
+<td class='normal' valign='top'>7</td>
+<td class='normal' valign='top'>El Mansouri</td>
+<td class='normal' valign='top'>Hassan</td>
+</tr>
+
+<tr>
+<td class='normal' valign='top'>10</td>
+<td class='normal' valign='top'>El Amrani</td>
+<td class='normal' valign='top'>Nadia</td>
+</tr>
+</table>
+<h3>3:select *  from  article where  id_user=1 order by datepub asc;
+</h3>
+<table border=1>
+<tr>
+<td bgcolor=silver class='medium'>id_article</td>
+<td bgcolor=silver class='medium'>titre</td>
+<td bgcolor=silver class='medium'>datepub</td>
+<td bgcolor=silver class='medium'>status</td>
+<td bgcolor=silver class='medium'>id_user</td>
+</tr>
+
+<tr>
+<td class='normal' valign='top'>1</td>
+<td class='normal' valign='top'>Apprendre SQL</td>
+<td class='normal' valign='top'>2025-01-10</td>
+<td class='normal' valign='top'>publie</td>
+<td class='normal' valign='top'>1</td>
+</tr>
+
+<tr>
+<td class='normal' valign='top'>2</td>
+<td class='normal' valign='top'>Les bases des bases de données</td>
+<td class='normal' valign='top'>2025-01-18</td>
+<td class='normal' valign='top'>publie</td>
+<td class='normal' valign='top'>1</td>
+</tr>
+</table>
+
+
+<H3>4:select * from article where month(datepub)=month(current_date-interval 1 month )</H3>
+<table border=1>
+<tr>
+<td bgcolor=silver class='medium'>id_article</td>
+<td bgcolor=silver class='medium'>titre</td>
+<td bgcolor=silver class='medium'>datepub</td>
+<td bgcolor=silver class='medium'>status</td>
+<td bgcolor=silver class='medium'>id_user</td>
+</tr>
+</table>
+<h3>5:select * from article where datepub = curdate();
+</h3>
+<table border=1>
+<tr>
+<td bgcolor=silver class='medium'>id_article</td>
+<td bgcolor=silver class='medium'>titre</td>
+<td bgcolor=silver class='medium'>datepub</td>
+<td bgcolor=silver class='medium'>status</td>
+<td bgcolor=silver class='medium'>id_user</td>
+</tr>
+</table>
+
+<h3>6:select * from article where id_user = 1 and status="archive";</h3>
+<table border=1>
+<tr>
+<td bgcolor=silver class='medium'>id_article</td>
+<td bgcolor=silver class='medium'>titre</td>
+<td bgcolor=silver class='medium'>datepub</td>
+<td bgcolor=silver class='medium'>status</td>
+<td bgcolor=silver class='medium'>id_user</td>
+</tr>
+</table>
+  
+<h3>7:SELECT COUNT(*) AS status FROM article a
+    <br>
+JOIN utilisateur u ON a.id_user = u.id_user
+<br>
+WHERE u.nom = 'Alami' AND u.prenom = 'Ahmed' AND a.status = 'publie';</h3>
+<table border=1>
+<tr>
+<td bgcolor=silver class='medium'>status</td>
+</tr>
+
+<tr>
+<td class='normal' valign='top'>2</td>
+</tr>
+
+</table>
+
+
+<h3>8:SELECT MONTH(datepub) AS month, COUNT(*) AS total_articles FROM article
+    <br>
+WHERE YEAR(datepub) = 2025 AND status = 'publie'
+<br>
+GROUP by month(datepub) ORDER by month;</h3>
+
+<table border=1>
+<tr>
+<td bgcolor=silver class='medium'>month</td>
+<td bgcolor=silver class='medium'>total_articles</td>
+</tr>
+
+<tr>
+<td class='normal' valign='top'>1</td>
+<td class='normal' valign='top'>2</td>
+</tr>
+
+<tr>
+<td class='normal' valign='top'>2</td>
+<td class='normal' valign='top'>1</td>
+</tr>
+
+<tr>
+<td class='normal' valign='top'>3</td>
+<td class='normal' valign='top'>1</td>
+</tr>
+
+<tr>
+<td class='normal' valign='top'>4</td>
+<td class='normal' valign='top'>2</td>
+</tr>
+</table>
+
+
+<h3> 9:
+update article SET status = 'archive' where id_article = 1;
+<br>
+update article set datepub = '2026-01-01' where id_article = 1;</h3>
+
+<table border=1>
+<tr>
+<td bgcolor=silver class='medium'>id_article</td>
+<td bgcolor=silver class='medium'>titre</td>
+<td bgcolor=silver class='medium'>datepub</td>
+<td bgcolor=silver class='medium'>status</td>
+<td bgcolor=silver class='medium'>id_user</td>
+</tr>
+
+<tr>
+<td class='normal' valign='top'>1</td>
+<td class='normal' valign='top'>Apprendre SQL</td>
+<td class='normal' valign='top'>2026-01-01</td>
+<td class='normal' valign='top'>archive</td>
+<td class='normal' valign='top'>1</td>
+</tr>
+</table>
+
+<h3>10 : delete from article where id_user = 1;</h3>
+<h3> 11 :delete from utilisateur where id_user=1;</h3>
+
+</body></html>
